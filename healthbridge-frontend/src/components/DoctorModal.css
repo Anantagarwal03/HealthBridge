@@ -1,0 +1,241 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.doctor-modal {
+  background: white;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.modal-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1E2D3D;
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #64748B;
+  cursor: pointer;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #F1F5F9;
+  color: #1E2D3D;
+}
+
+.modal-content {
+  padding: 2rem;
+}
+
+.doctor-profile {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.profile-image {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.profile-info h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1E2D3D;
+  margin-bottom: 0.5rem;
+}
+
+.specialization {
+  font-size: 1.1rem;
+  color: #008C95;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.experience {
+  font-size: 0.95rem;
+  color: #64748B;
+  margin-bottom: 0.75rem;
+}
+
+.rating {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.fee {
+  font-weight: 600;
+  color: #008C95;
+}
+
+.slots-section h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1E2D3D;
+  margin-bottom: 1rem;
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.slot-btn {
+  background: white;
+  border: 2px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.slot-btn:hover:not(:disabled) {
+  border-color: #008C95;
+  background: rgba(0, 140, 149, 0.05);
+}
+
+.slot-btn.selected {
+  border-color: #008C95;
+  background: rgba(0, 140, 149, 0.1);
+}
+
+.slot-btn.unavailable {
+  background: #F1F5F9;
+  color: #94A3B8;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.slot-date {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #64748B;
+  margin-bottom: 0.25rem;
+}
+
+.slot-time {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1E2D3D;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 1rem;
+  border-top: 1px solid #E2E8F0;
+}
+
+.book-btn {
+  background: linear-gradient(135deg, #008C95, #005A70);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.book-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 140, 149, 0.3);
+}
+
+.book-btn:disabled {
+  background: #94A3B8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.success-toast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #10B981;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+  z-index: 10;
+}
+
+@media (max-width: 640px) {
+  .modal-overlay {
+    padding: 0.5rem;
+  }
+  
+  .modal-header {
+    padding: 1rem 1.5rem;
+  }
+  
+  .modal-content {
+    padding: 1.5rem;
+  }
+  
+  .doctor-profile {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .profile-image {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+  }
+  
+  .slots-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

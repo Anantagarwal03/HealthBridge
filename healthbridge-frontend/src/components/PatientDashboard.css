@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+.patient-dashboard {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #EAF7F8 0%, #ffffff 100%);
+  font-family: 'Inter', sans-serif;
+}
+
+.dashboard-content {
+  padding-top: 80px;
+  min-height: calc(100vh - 80px);
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
